@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_learning/provider_basic.dart';
 import 'package:riverpod_learning/state_provider_demo.dart';
+import 'package:riverpod_learning/state_provider_multiple_state_manage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,8 +21,10 @@ class MyApp extends StatelessWidget {
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
         // home: ProviderBasic()
-        home: StateProviderDemo(),
+        // home: StateProviderDemo(),
+        home: StateProviderMultipleStateManage(),
       ),
+
     );
   }
 }
