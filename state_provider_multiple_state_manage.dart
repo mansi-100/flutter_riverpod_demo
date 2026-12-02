@@ -23,8 +23,7 @@ class _StateProviderMultipleStateManageState extends ConsumerState<StateProvider
           Consumer(
             builder: (BuildContext context, WidgetRef ref, Widget? child) {
               print("build2");
-              final sliderV = ref.watch(sliderVal); //dont forget to move this watch val in consumer to j e work krse
-
+              final sliderV = ref.watch(sliderProvider.select((value) => value.sliderVal)); //dont forget to move this watch val in consumer to j e work krse
               return  Container(
               height: 200,
               width: 200,
@@ -36,14 +35,40 @@ class _StateProviderMultipleStateManageState extends ConsumerState<StateProvider
           Consumer(
             builder: (BuildContext context, WidgetRef ref, Widget? child) {
               print("build3");
-              final sliderV = ref.watch(sliderVal);
+              final sliderV = ref.watch(sliderProvider.select((value) => value.sliderVal,)); //if we dont use select here issue is all widgets gets rebuild to prevent we can only get the thing which we want
               return Slider(value:  sliderV, onChanged: (value) {
-                ref.read(sliderVal.notifier).state = value;
+                final statProvider = ref.read(sliderProvider.notifier);
+                statProvider.state = statProvider.state.copyWith(sliderVal: value);
+                //or
+                // ref.read(sliderProvider.notifier).state = ref.read(sliderProvider.notifier).state.copyWith(sliderVal: value);
+
+                // ref.read(sliderProvider.notifier).state = value; //this was for the single val
                 print(value);
               },
               );
             },
           ),
+          Consumer(
+            builder: (BuildContext context, WidgetRef ref, Widget? child) {
+              final sliderrProvider = ref.watch(sliderProvider.select((value) => value.showPassword,));
+              final statProvider = ref.read(sliderProvider.notifier);
+              print("bulld4");
+              return  Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: TextField(
+                  obscureText: false,
+                  decoration: InputDecoration(
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20)
+                    ),
+                    suffixIcon: IconButton(onPressed: () {
+                      statProvider.state = statProvider.state.copyWith(showPassword: !sliderrProvider);
+                    }, icon: sliderrProvider ? Icon(Icons.remove_red_eye) : Icon(Icons.eighteen_mp_outlined)),
+                  ),
+                ),
+              );
+              },
+          )
         ],
       ) ,
     );
