@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_learning/provider_basic.dart';
+import 'package:riverpod_learning/state_notifier_provider_ui.dart';
 import 'package:riverpod_learning/state_provider_demo.dart';
 import 'package:riverpod_learning/state_provider_multiple_state_manage.dart';
+
+import 'fav_unfav_demo_stateNotifier.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +25,10 @@ class MyApp extends StatelessWidget {
         ),
         // home: ProviderBasic()
         // home: StateProviderDemo(),
-        home: StateProviderMultipleStateManage(),
+        // home: StateProviderMultipleStateManage(),
+        // home: StateNotifierProviderUi(),
+          home: FavUnfavDemoStatenotifier()
+
       ),
 
     );
