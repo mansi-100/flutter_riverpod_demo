@@ -5,6 +5,8 @@ import 'package:riverpod_learning/state_notifier_provider_ui.dart';
 import 'package:riverpod_learning/state_provider_demo.dart';
 import 'package:riverpod_learning/state_provider_multiple_state_manage.dart';
 
+import 'fav_unfav_demo_stateNotifier.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -24,7 +26,9 @@ class MyApp extends StatelessWidget {
         // home: ProviderBasic()
         // home: StateProviderDemo(),
         // home: StateProviderMultipleStateManage(),
-        home: StateNotifierProviderUi(),
+        // home: StateNotifierProviderUi(),
+          home: FavUnfavDemoStatenotifier()
+
       ),
 
     );
